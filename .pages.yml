@@ -60,6 +60,21 @@ content:
         label: Photo description (for screen readers)
         type: string
         description: "Describe what's in the photo in a few words, e.g. 'Volunteers raking the meadow'. Needed whenever you add a photo."
+      - name: gallery
+        label: More photos (optional)
+        type: object
+        list: true
+        description: "Extra photos shown in a grid at the bottom of the full story. The first Photo above is still the one used on the news card."
+        fields:
+          - name: image
+            label: Photo
+            type: image
+            required: true
+          - name: alt
+            label: Photo description (for screen readers)
+            type: string
+            required: true
+            description: "Describe what's in the photo in a few words."
       - name: body
         label: Full story
         type: rich-text

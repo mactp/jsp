@@ -21,6 +21,18 @@ layout: default
         <time class="news-date" datetime="{{ page.date | date: '%Y-%m-%d' }}">{% if page.date_label %}{{ page.date_label | escape }}{% else %}{{ page.date | date: "%-d %B %Y" }}{% endif %}</time>
         <h2>{{ page.title | escape }}</h2>
 {{ content }}
+{%- if page.gallery and page.gallery.size > 0 %}
+        <section class="news-gallery" aria-label="More photos">
+{%- for item in page.gallery %}
+{%- if item.image %}
+{%- assign gallery_image = item.image -%}{%- assign first_char = gallery_image | slice: 0 -%}{%- if first_char == "/" %}{%- assign gallery_image = gallery_image | slice: 1, 999 -%}{%- endif %}
+          <figure>
+            <a href="{{ page.base }}{{ gallery_image }}"><img src="{{ page.base }}{{ gallery_image }}" alt="{{ item.alt | escape }}" loading="lazy" decoding="async"></a>
+          </figure>
+{%- endif %}
+{%- endfor %}
+        </section>
+{%- endif %}
       </div>
     </article>
   </main>
